@@ -1,0 +1,373 @@
+{
+  "gridvis": [
+    {
+      "name": "Energiezentrale",
+      "devices": [
+        {
+          "id": 1,
+          "name": "UMG 604 Einspeisung",
+          "values": [
+            {
+              "valueType": {
+                "value": "ActiveEnergy",
+                "valueName": "Wirkenergie",
+                "type": "SUM13",
+                "typeName": "Summe L1-L3",
+                "unit": "Wh"
+              },
+              "timebase": 900,
+              "online": false
+            },
+            {
+              "valueType": {
+                "value": "ActiveEnergy",
+                "valueName": "Wirkenergie",
+                "type": "SUM13",
+                "typeName": "Summe L1-L3",
+                "unit": "Wh"
+              },
+              "timebase": 3600,
+              "online": false
+            },
+            {
+              "valueType": {
+                "value": "ActiveEnergy",
+                "valueName": "Wirkenergie",
+                "type": "SUM13",
+                "typeName": "Summe L1-L3",
+                "unit": "Wh"
+              },
+              "timebase": 900,
+              "online": false
+            },
+            {
+              "valueType": {
+                "value": "ActiveEnergy",
+                "valueName": "Wirkenergie",
+                "type": "SUM13",
+                "typeName": "Summe L1-L3",
+                "unit": "Wh"
+              },
+              "timebase": 900,
+              "online": true
+            },
+            {
+              "valueType": {
+                "value": "ActiveEnergy",
+                "valueName": "Wirkenergie",
+                "type": "L1",
+                "typeName": "L1",
+                "unit": "Wh"
+              },
+              "timebase": 900,
+              "online": false
+            },
+            {
+              "valueType": {
+                "value": "PowerActive",
+                "valueName": "Wirkleistung",
+                "type": "SUM13",
+                "typeName": "Summe L1-L3",
+                "unit": "W"
+              },
+              "timebase": 0,
+              "online": false
+            },
+            {
+              "valueType": {
+                "value": "Frequency",
+                "valueName": "",
+                "type": "NONE",
+                "typeName": " ",
+                "unit": ""
+              },
+              "timebase": 60,
+              "online": false
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "name": " ",
+          "values": [
+            {
+              "valueType": {
+                "value": "ActiveEnergy",
+                "valueName": "Wirkenergie",
+                "type": "SUM13",
+                "typeName": "Summe L1-L3",
+                "unit": "Wh"
+              },
+              "timebase": 3600,
+              "online": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "",
+      "devices": [
+        {
+          "id": 7,
+          "name": "Fremdzähler Druckluft",
+          "values": [
+            {
+              "valueType": {
+                "value": "ActiveEnergyConsumed",
+                "valueName": "Wirkenergie Bezug",
+                "type": "SUM13",
+                "typeName": "Summe L1-L3",
+                "unit": "kWh"
+              },
+              "timebase": 900,
+              "online": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Energiezentrale",
+      "devices": [
+        {
+          "id": 1,
+          "name": "UMG 604 Einspeisung (zweiter Eintrag)",
+          "values": [
+            {
+              "valueType": {
+                "value": "ActiveEnergy",
+                "valueName": "Wirkenergie",
+                "type": "SUM13",
+                "typeName": "Summe L1-L3",
+                "unit": "Wh"
+              },
+              "timebase": 900,
+              "online": false
+            },
+            {
+              "valueType": {
+                "value": "Voltage",
+                "valueName": "Spannung",
+                "type": "L1",
+                "typeName": "L1",
+                "unit": "V"
+              },
+              "timebase": 600,
+              "online": false
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "inventory": {
+    "schema": {
+      "groupKinds": {
+        "project": {
+          "label": {
+            "en": "Project",
+            "de": "Projekt"
+          }
+        }
+      },
+      "deviceAttributes": [
+        {
+          "key": "deviceId",
+          "label": {
+            "en": "Device ID",
+            "de": "Geräte-ID"
+          },
+          "type": "number"
+        }
+      ],
+      "channelAttributes": [
+        {
+          "key": "valueType",
+          "label": {
+            "en": "Value type",
+            "de": "Werttyp"
+          },
+          "type": "string"
+        },
+        {
+          "key": "phase",
+          "label": {
+            "en": "Phase",
+            "de": "Phase"
+          },
+          "type": "string"
+        },
+        {
+          "key": "online",
+          "label": {
+            "en": "Online recording",
+            "de": "Online-Aufzeichnung"
+          },
+          "type": "boolean"
+        },
+        {
+          "key": "timebase",
+          "label": {
+            "en": "Timebase",
+            "de": "Zeitbasis"
+          },
+          "type": "duration"
+        }
+      ]
+    },
+    "groups": [
+      {
+        "id": "WzEsIkVuZXJnaWV6ZW50cmFsZSJd",
+        "parentId": null,
+        "kind": "project",
+        "name": "Energiezentrale"
+      },
+      {
+        "id": "WzEsIiJd",
+        "parentId": null,
+        "kind": "project",
+        "name": ""
+      }
+    ],
+    "devices": [
+      {
+        "id": "WzEsIkVuZXJnaWV6ZW50cmFsZSIsMV0",
+        "groupId": "WzEsIkVuZXJnaWV6ZW50cmFsZSJd",
+        "name": "UMG 604 Einspeisung",
+        "attributes": {
+          "deviceId": 1
+        }
+      },
+      {
+        "id": "WzEsIkVuZXJnaWV6ZW50cmFsZSIsMl0",
+        "groupId": "WzEsIkVuZXJnaWV6ZW50cmFsZSJd",
+        "name": " ",
+        "attributes": {
+          "deviceId": 2
+        }
+      },
+      {
+        "id": "WzEsIiIsN10",
+        "groupId": "WzEsIiJd",
+        "name": "Fremdzähler Druckluft",
+        "attributes": {
+          "deviceId": 7
+        }
+      }
+    ],
+    "channels": [
+      {
+        "deviceId": "WzEsIkVuZXJnaWV6ZW50cmFsZSIsMV0",
+        "id": "WzEsIkFjdGl2ZUVuZXJneSIsIlNVTTEzIiw5MDAsZmFsc2Vd",
+        "name": "Wirkenergie Summe L1-L3",
+        "unit": "Wh",
+        "cadenceSeconds": 900,
+        "dataOrigin": "measured",
+        "attributes": {
+          "valueType": "Wirkenergie",
+          "phase": "Summe L1-L3",
+          "online": false,
+          "timebase": 900
+        }
+      },
+      {
+        "deviceId": "WzEsIkVuZXJnaWV6ZW50cmFsZSIsMV0",
+        "id": "WzEsIkFjdGl2ZUVuZXJneSIsIlNVTTEzIiwzNjAwLGZhbHNlXQ",
+        "name": "Wirkenergie Summe L1-L3",
+        "unit": "Wh",
+        "cadenceSeconds": 3600,
+        "dataOrigin": "measured",
+        "attributes": {
+          "valueType": "Wirkenergie",
+          "phase": "Summe L1-L3",
+          "online": false,
+          "timebase": 3600
+        }
+      },
+      {
+        "deviceId": "WzEsIkVuZXJnaWV6ZW50cmFsZSIsMV0",
+        "id": "WzEsIkFjdGl2ZUVuZXJneSIsIlNVTTEzIiw5MDAsdHJ1ZV0",
+        "name": "Wirkenergie Summe L1-L3",
+        "unit": "Wh",
+        "cadenceSeconds": 900,
+        "dataOrigin": "measured",
+        "attributes": {
+          "valueType": "Wirkenergie",
+          "phase": "Summe L1-L3",
+          "online": true,
+          "timebase": 900
+        }
+      },
+      {
+        "deviceId": "WzEsIkVuZXJnaWV6ZW50cmFsZSIsMV0",
+        "id": "WzEsIkFjdGl2ZUVuZXJneSIsIkwxIiw5MDAsZmFsc2Vd",
+        "name": "Wirkenergie L1",
+        "unit": "Wh",
+        "cadenceSeconds": 900,
+        "dataOrigin": "measured",
+        "attributes": {
+          "valueType": "Wirkenergie",
+          "phase": "L1",
+          "online": false,
+          "timebase": 900
+        }
+      },
+      {
+        "deviceId": "WzEsIkVuZXJnaWV6ZW50cmFsZSIsMV0",
+        "id": "WzEsIkZyZXF1ZW5jeSIsIk5PTkUiLDYwLGZhbHNlXQ",
+        "name": "  ",
+        "cadenceSeconds": 60,
+        "dataOrigin": "measured",
+        "attributes": {
+          "valueType": "",
+          "phase": " ",
+          "online": false,
+          "timebase": 60
+        }
+      },
+      {
+        "deviceId": "WzEsIkVuZXJnaWV6ZW50cmFsZSIsMl0",
+        "id": "WzEsIkFjdGl2ZUVuZXJneSIsIlNVTTEzIiwzNjAwLHRydWVd",
+        "name": "Wirkenergie Summe L1-L3",
+        "unit": "Wh",
+        "cadenceSeconds": 3600,
+        "dataOrigin": "measured",
+        "attributes": {
+          "valueType": "Wirkenergie",
+          "phase": "Summe L1-L3",
+          "online": true,
+          "timebase": 3600
+        }
+      },
+      {
+        "deviceId": "WzEsIiIsN10",
+        "id": "WzEsIkFjdGl2ZUVuZXJneUNvbnN1bWVkIiwiU1VNMTMiLDkwMCx0cnVlXQ",
+        "name": "Wirkenergie Bezug Summe L1-L3",
+        "unit": "kWh",
+        "cadenceSeconds": 900,
+        "dataOrigin": "measured",
+        "attributes": {
+          "valueType": "Wirkenergie Bezug",
+          "phase": "Summe L1-L3",
+          "online": true,
+          "timebase": 900
+        }
+      },
+      {
+        "deviceId": "WzEsIkVuZXJnaWV6ZW50cmFsZSIsMV0",
+        "id": "WzEsIlZvbHRhZ2UiLCJMMSIsNjAwLGZhbHNlXQ",
+        "name": "Spannung L1",
+        "unit": "V",
+        "cadenceSeconds": 600,
+        "dataOrigin": "measured",
+        "attributes": {
+          "valueType": "Spannung",
+          "phase": "L1",
+          "online": false,
+          "timebase": 600
+        }
+      }
+    ]
+  }
+}

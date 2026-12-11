@@ -1,0 +1,38 @@
+<!--
+  Runs the connector as a Windows service with WinSW (https://github.com/winsw/winsw),
+  which is shipped next to this file as ecorize-connector-janitza-gridvis.exe.
+  `install.ps1` registers the service. Settings that belong to the service itself
+  (account, start mode, failure actions) only apply when it is registered.
+-->
+<service>
+  <id>ecorize-connector-janitza-gridvis</id>
+  <name>ecorize connector - Janitza GridVis</name>
+  <description>Sends measurement data from Janitza GridVis to ecorize.</description>
+
+  <executable>%BASE%\node\node.exe</executable>
+  <!-- The use-system-ca flag also trusts the certificates in the Windows certificate store, such as a company's own CA for GridVis.
+       XML comments can't contain two dashes, so the flag is named without them here. -->
+  <arguments>--env-file-if-exists="%BASE%\.env" --use-system-ca "%BASE%\app\dist\src\index.js"</arguments>
+  <workingdirectory>%BASE%\app</workingdirectory>
+  <env name="NODE_ENV" value="production"/>
+
+  <serviceaccount>
+    <domain>NT AUTHORITY</domain>
+    <user>LocalService</user>
+  </serviceaccount>
+
+  <startmode>Automatic</startmode>
+  <delayedAutoStart/>
+  <!-- The first delay is longer than install.ps1 waits, so it can tell when the connector stops right after starting -->
+  <onfailure action="restart" delay="30 sec"/>
+  <onfailure action="restart" delay="5 min"/>
+  <resetfailure>1 hour</resetfailure>
+  <!-- Stopping sends Ctrl+C, so the connector can finish its current job -->
+  <stoptimeout>30 sec</stoptimeout>
+
+  <logpath>%BASE%\logs</logpath>
+  <log mode="roll-by-size">
+    <sizeThreshold>10240</sizeThreshold>
+    <keepFiles>5</keepFiles>
+  </log>
+</service>

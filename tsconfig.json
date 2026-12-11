@@ -1,0 +1,26 @@
+{
+  "compilerOptions": {
+    "strict": true,
+    "exactOptionalPropertyTypes": true,
+    "noImplicitOverride": true,
+    "noImplicitReturns": true,
+    "noUncheckedIndexedAccess": true,
+    "verbatimModuleSyntax": true,
+    "noErrorTruncation": true,
+
+    // https://github.com/microsoft/TypeScript/wiki/Node-Target-Mapping
+    "lib": ["ES2024"],
+    "types": ["node"],
+    "module": "NodeNext",
+    "target": "ES2024",
+    "esModuleInterop": true,
+
+    "isolatedModules": true,
+    "skipLibCheck": true,
+    "outDir": "dist",
+
+    // Can be set because we have the package "tslib" installed.
+    "noEmitHelpers": true,
+    "importHelpers": true
+  }
+}

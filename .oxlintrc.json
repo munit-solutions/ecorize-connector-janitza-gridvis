@@ -1,0 +1,28 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "extends": [
+    "./ecorize-lint/oxlintrc.base.json",
+    "./ecorize-lint/oxlintrc.vitest.json"
+  ],
+  "options": {
+    "typeAware": true,
+    "reportUnusedDisableDirectives": "error"
+  },
+  "ignorePatterns": [
+    "ecorize-lint",
+    "coverage",
+    "dist",
+    "node_modules",
+    "*.config.js",
+    "src/ecorize/sdk/**/*.ts",
+    "src/gridvis/sdk/**/*.ts"
+  ],
+  "overrides": [
+    {
+      "files": ["**/*.{test,spec}.{js,mjs,cjs,ts}"],
+      "rules": {
+        "typescript/no-unsafe-type-assertion": "off"
+      }
+    }
+  ]
+}

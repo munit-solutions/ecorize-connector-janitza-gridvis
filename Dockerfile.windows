@@ -1,0 +1,57 @@
+# check=skip=InvalidDefaultArgInFrom
+ARG NODE_VERSION=UNDEFINED
+# The service wrapper that runs the connector as a Windows service in the zip
+# for installing without Docker. WinSW publishes no checksums, so this is the
+# checksum of the file downloaded when the version was picked.
+ARG WINSW_VERSION=2.12.0
+ARG WINSW_SHA256=b5066b7bbdfba1293e5d15cda3caaea88fbeab35bd5b38c41c913d492aadfc4f
+
+# Everything runs on the build platform, so the zip is built without a Windows
+# host.
+FROM --platform=$BUILDPLATFORM node:${NODE_VERSION}-slim AS build
+ARG NODE_VERSION
+ENV PNPM_HOME="/pnpm"
+ENV PATH="$PNPM_HOME:$PATH"
+ENV CI=true
+RUN apt-get update \
+    && apt-get install -y ca-certificates curl unzip zip \
+    && rm -rf /var/lib/apt/lists/*
+RUN npm i -g corepack@0.31.0
+RUN corepack enable
+COPY . /app
+WORKDIR /app
+RUN --mount=type=cache,id=pnpm,target=/pnpm/store pnpm install --frozen-lockfile
+RUN pnpm run build
+# A hoisted node_modules has no symlinks, which a zip extracted on Windows can't recreate
+RUN rm -rf node_modules \
+    && pnpm install --prod --frozen-lockfile --config.node-linker=hoisted
+WORKDIR /nodejs
+RUN curl -fsSLO "https://nodejs.org/dist/v${NODE_VERSION}/node-v${NODE_VERSION}-win-x64.zip" \
+    && curl -fsSL "https://nodejs.org/dist/v${NODE_VERSION}/SHASUMS256.txt" | grep " node-v${NODE_VERSION}-win-x64.zip$" | sha256sum -c - \
+    && unzip -q "node-v${NODE_VERSION}-win-x64.zip" \
+    && mv "node-v${NODE_VERSION}-win-x64" dist
+
+# The zip for installing the connector as a Windows service without Docker,
+# see windows/README.md
+FROM build AS windows-zip-build
+ARG WINSW_VERSION
+ARG WINSW_SHA256
+# The files are at the zip's root, so install.ps1 is directly in the folder the
+# zip is extracted to. Windows' "Extract all" already creates a folder named
+# after the zip.
+RUN version="$(node -p "require('/app/package.json').version")" \
+    && bundle=/bundle \
+    && mkdir -p "$bundle/app" "$bundle/node" "$bundle/licenses" /out \
+    && cp -r /app/package.json /app/dist /app/node_modules "$bundle/app/" \
+    && cp /nodejs/dist/node.exe "$bundle/node/" \
+    && cp /nodejs/dist/LICENSE "$bundle/licenses/Node.js.txt" \
+    && cp /app/windows/.env.example /app/windows/*.ps1 /app/windows/*.xml /app/windows/README.md "$bundle/" \
+    && curl -fsSL -o "$bundle/ecorize-connector-janitza-gridvis.exe" "https://github.com/winsw/winsw/releases/download/v${WINSW_VERSION}/WinSW.NET461.exe" \
+    && echo "${WINSW_SHA256}  $bundle/ecorize-connector-janitza-gridvis.exe" | sha256sum -c - \
+    && curl -fsSL -o "$bundle/licenses/WinSW.txt" "https://raw.githubusercontent.com/winsw/winsw/v${WINSW_VERSION}/LICENSE.txt" \
+    && cd "$bundle" \
+    && zip -qr "/out/ecorize-connector-janitza-gridvis-${version}-windows-x64.zip" .
+
+# Build with `--output type=local,dest=<folder>`
+FROM scratch AS windows-zip
+COPY --from=windows-zip-build /out/ /
